@@ -27,6 +27,4 @@ The animation is timed to "Zeher", the version that is 3:07 long (186.85 seconds
 3. Rename your song to `beats.mp3` and put it in the same place.
 4. Reload with Ctrl+Shift+R.
 
-Or skip all that: click **Choose the song file** on the page and pick your mp3. It stays in your browser and isn't uploaded.
-
 Please keep the copy with the song on your own computer. A fork of this repo is always public, and a GitHub Pages site can be opened by anyone with the link, even when its repo is private.

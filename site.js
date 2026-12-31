@@ -117,20 +117,16 @@
   function thump(when, b) { const o = ac.createOscillator(), v = ac.createGain(), soft = 1, at = Math.max(when, ac.currentTime); o.frequency.setValueAtTime(120, at); o.frequency.exponentialRampToValueAtTime(42, at + .16); v.gain.setValueAtTime(.55 * soft, at); v.gain.exponentialRampToValueAtTime(.001, at + .3); o.connect(v).connect(ac.destination); o.start(at); o.stop(at + .32); }
 
   async function play() {
-    ac ||= new AudioContext(); await ac.resume(); await Promise.allSettled([...[...pics, ...made].map(p => p.decode()), document.fonts.load('40px Anton'), document.fonts.load('40px Melt'), document.fonts.load('40px Pen')]);
+    ac ||= new AudioContext(); $('#play').disabled = true; $('#play').textContent = 'Loading…'; await ac.resume(); await Promise.allSettled([ready, ...[...pics, ...made].map(p => p.decode()), document.fonts.load('40px Anton'), document.fonts.load('40px Melt'), document.fonts.load('40px Pen')]);
     if (song) { vol = ac.createGain(); src = ac.createBufferSource(); src.buffer = song; src.connect(vol).connect(ac.destination); }
     hits = plan(); shelf = []; piled = ''; for (const text of AAAA) for (const [back, ink] of [[BLACK, '#ff3a4c'], ['#a30c1d', BONE], [BONE, BLACK]]) { g.font = '100px Anton'; const t = text.toUpperCase(); strip({ text: t, back, ink, z: 100, w: g.measureText(t).width }); } hum = 0; shown = wrote = '-'; pen.textContent = ''; wrote = ''; t0 = ac.currentTime + .15;
     if (song) { const v = vol.gain; v.setValueAtTime(1, t0 + AT.last + 9.5); v.linearRampToValueAtTime(0, t0 + AT.end); src.start(t0); }
-    $('#start').hidden = true; $('#pause').hidden = false; $('#pause').textContent = 'Pause'; running = true; requestAnimationFrame(frame);
+    $('#start').hidden = true; $('#play').disabled = false; $('#pause').hidden = false; $('#pause').textContent = 'Pause'; running = true; requestAnimationFrame(frame);
   }
   function finish() { pen.style.opacity = 1; running = false; try { src?.stop(); } catch { /* already ended */ } $('#pause').hidden = true; $('#start').hidden = false; $('#play').textContent = 'Again'; pen.textContent = ''; say(''); $('#play').focus(); }
   $('#pause').onclick = async () => { if (ac.state === 'running') { await ac.suspend(); $('#pause').textContent = 'Go on'; } else { await ac.resume(); $('#pause').textContent = 'Pause'; } };
   $('#play').onclick = () => play();
 
-  // ---- finding the sound: song.mp3 next to this page, then the file picked before, then beats.mp3 ----
-  const info = t => $('#info').textContent = t; async function take(bytes) { ac ||= new AudioContext(); song = await ac.decodeAudioData(bytes); $('#pick').hidden = true; info(Math.abs(song.duration - 186.85) < .5 ? 'Song ready.' : 'Song ready, but this is a different version, so the timing may be off.'); }
-  // the chosen file is remembered on this device only, so it has to be picked just once
-  const shelfDB = (mode, work) => new Promise((ok, no) => { const o = indexedDB.open('silent-cry', 1); o.onupgradeneeded = () => o.result.createObjectStore('song'); o.onerror = () => no(o.error); o.onsuccess = () => { const q = work(o.result.transaction('song', mode).objectStore('song')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }; });
-  $('#pick input').onchange = async e => { const f = e.target.files[0]; if (!f) return; info('Reading the song…'); try { await take(await f.arrayBuffer()); } catch { return info('That file didn’t open. Try an mp3 or m4a.'); } try { await shelfDB('readwrite', d => d.put(f, 'file')); } catch { /* private window: it just asks again next time */ } };
-  (async () => { try { const r = await fetch('song.mp3'); if (r.ok) { info('Reading the song…'); return await take(await r.arrayBuffer()); } } catch { /* not next to the page */ } try { const f = await shelfDB('readonly', d => d.get('file')); if (f) { info('Reading the song…'); return await take(await f.arrayBuffer()); } } catch { /* nothing remembered */ } try { const r = await fetch('beats.mp3'); if (r.ok) { await take(await r.arrayBuffer()); if (Math.abs(song.duration - 186.85) >= .5) { $('#pick').hidden = false; info('Playing with the beats track. To use the song, choose your own copy. It stays on this device.'); } return; } } catch { /* opened as a file: the browser blocks it */ } info('Choose the Zeher mp3 once. It stays on this device. Without it you’ll hear only a heartbeat.'); })();
+  // ---- the sound: song.mp3 next to this page, otherwise beats.mp3; with neither, play() falls back to a plain heartbeat ----
+  const ready = (async () => { for (const name of ['song.mp3', 'beats.mp3']) try { const r = await fetch(name); if (r.ok) { ac ||= new AudioContext(); song = await ac.decodeAudioData(await r.arrayBuffer()); return; } } catch { /* missing or unreadable: try the next one */ } })();
 })();
