@@ -15,7 +15,7 @@ const ACT = {
 };
 // Lines that melt the way the first WHY? does
 const MELTS = new Set(['WHY?', 'AND STILL', 'ANYTHING', 'PLEASE']);
-const ACTING = { 'ONE WORD': 'shrink', ACCHA: 'shrink', '4 MINUTES': 'wait', '“APNE PAAS RAKHO”': 'cave', RISHIKA: 'tremble', 'I LIKE YOU': 'heart', REPLIES: 'hollow',
+const ACTING = { 'ONE WORD': 'shrink', ACCHA: 'shrink', '7 HOURS AGO': 'wait', '“APNE PAAS RAKHO”': 'cave', RISHIKA: 'tremble', 'I LIKE YOU': 'heart', REPLIES: 'hollow',
   REACHING: 'wait', CLOSE: 'cave', SOMETHING: 'tremble', SENT: 'hollow', NOTHING: 'hollow', PRESSURISE: 'cave', SCREAM: 'tremble', YOU: 'heart', EARLY: 'sag', 'STAYED.': 'sink', HERE: 'sink' };
 // Only these lines are seen leaving. They go under, slowly; everything else is simply gone.
 const GOES_UNDER = new Set(['WHY?', 'AND STILL', 'PLEASE', 'NONE OF IT SENT', 'SO I SCREAM IN HERE', 'I’M RIGHT HERE']);
