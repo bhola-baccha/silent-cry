@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Silent cry</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="word" aria-live="off"></div>
+<div id="pen" aria-live="polite"></div>
+<button id="pause" hidden>Pause</button>
+<main id="start">
+  <h1>silent cry</h1>
+  <p>Headphones on. It’s loud, it moves fast, and it’s only for me.</p>
+  <button id="play">Play</button>
+  <label id="pick">Choose the song file<input type="file" accept="audio/*"></label>
+  <p id="info" role="status"></p>
+</main>
+<script src="cues.js"></script>
+<script src="words.js"></script>
+<script src="acting.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
